@@ -1,0 +1,85 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_lstmap.c                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: lvarghes <lvarghes@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/11/27 13:41:40 by lvarghes          #+#    #+#             */
+/*   Updated: 2025/11/27 18:56:24 by lvarghes         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "libft.h"
+
+t_list	*ft_lstmap(t_list *lst, void *(*f)(void *), void (*del)(void *))
+{
+	t_list	*new_node;
+	t_list	*new_list;
+
+	if (!lst || !f)
+		return (NULL);
+	new_list = NULL;
+	while (lst)
+	{
+		new_node = ft_lstnew(f(lst->content));
+		if (!new_node)
+		{
+			ft_lstclear(&new_list, del);
+			return (NULL);
+		}
+		ft_lstadd_back(&new_list, new_node);
+		lst = lst->next;
+	}
+	return (new_list);
+}
+/* 
+void	*add_10(void *content)
+{
+	int	*val;
+	int	*newVal;
+
+	val = (int *) content;
+	newVal = malloc(sizeof(int));
+	if (!newVal)
+		return (NULL);
+	*newVal = 10 + *val;
+	printf("\nNew value is : %d", *newVal);
+	return (newVal);
+}
+
+void	del_node(void *content)
+{
+	printf("\nThe passed content is : %d", *(int *)content);
+	free(content);
+}
+
+void	push(t_list **lst, int i)
+{
+	int	*j;
+	t_list	*node;
+
+	j = malloc(sizeof(int));
+	if (!j)
+		return ;
+	*j = i;
+	node = ft_lstnew(j);
+	ft_lstadd_front(lst, node);
+	printf("\nAdded: %d", *(int *)node->content);
+}
+
+int main()
+{
+	t_list *lst = NULL;
+	t_list *newlst;
+
+	push(&lst, 10);
+	push(&lst, 8);
+	push(&lst, 2);
+	push(&lst, 16);
+	push(&lst, 21);
+	newlst = ft_lstmap(lst, add_10, del_node);
+	ft_lstclear(&lst, del_node);
+	ft_lstclear(&newlst, del_node);
+	return (0);
+} */
